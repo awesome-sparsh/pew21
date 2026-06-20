@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I TOLD YOU NOT TO CLICK! 🤡</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fefae0, #f28482);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header-container {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d90429;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 0.5rem;
+            animation: bounce 1s infinite alternate;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Pinterest / Scrapbook Masonry Grid */
+        .collage-grid {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        /* Polaroid Photo Frame Styling */
+        .polaroid {
+            background: white;
+            padding: 15px 15px 30px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #eee;
+            background-color: #ddd;
+        }
+
+        .polaroid .caption {
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            color: #333;
+        }
+
+        /* --- Goofy Aesthetic Layout Adjustments --- */
+        .photo-1 { transform: rotate(-5deg) translateY(10px); }
+        .photo-2 { transform: rotate(4deg) translateY(-15px); }
+        .photo-3 { transform: rotate(-3deg) translateY(20px); }
+        .photo-4 { transform: rotate(6deg) translateY(-5px); }
+        .photo-5 { transform: rotate(-6deg) translateY(-20px); }
+        .photo-6 { transform: rotate(3deg) translateY(15px); }
+
+        /* Smooth hover pop effect */
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 50;
+        }
+
+        /* Little decorative 'tape' effect on top of polaroids */
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 35%;
+            width: 80px;
+            height: 25px;
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+            transform: rotate(-2deg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-back {
+            margin-top: 3rem;
+            background: #3d5a80;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .btn-back:hover {
+            background: #293241;
+        }
+
+        /* --- Goofy Right-Corner Gag Button --- */
+        .goofy-gag-btn-right {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #a2d2ff, #bde0fe);
+            color: #d90429;
+            border: 4px dashed #d90429;
+            padding: 15px 20px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.2;
+            text-decoration: none;
+            
+            /* Continuous dramatic spin-shake animation */
+            animation: panicShake 4s infinite ease-in-out;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .goofy-gag-btn-right:hover {
+            transform: scale(1.2) rotate(15deg);
+            background: linear-gradient(45deg, #ff0055, #000000);
+            color: #fff;
+            border-color: #fff;
+            border-style: double;
+        }
+
+        .goofy-gag-btn-right span {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        @keyframes panicShake {
+            0%, 85%, 100% { transform: translateY(0) scale(1); }
+            87% { transform: translateY(-10px) scale(1.05); }
+            89% { transform: translateY(5px) rotate(-5deg); }
+            91% { transform: translateY(-8px) rotate(5deg); }
+            93% { transform: translateY(4px) rotate(-3deg); }
+            95% { transform: translateY(-2px) rotate(3deg); }
+            97% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* --- Mobile Responsive Rules --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 1.5rem 1rem 90px 1rem; /* Padding at bottom leaves room for fixed mobile layout */
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .collage-grid {
+                gap: 25px;
+                padding: 10px 0;
+            }
+
+            .polaroid {
+                transform: none !important; /* Disables tilts on mobile for neat scrolling verticality */
+            }
+
+            .goofy-gag-btn-right {
+                position: fixed; /* Keep fixed but shift layout to anchor fluidly at base of view */
+                width: calc(100% - 32px);
+                left: 16px;
+                right: 16px;
+                bottom: 15px;
+                padding: 12px;
+                font-size: 0.8rem;
+                flex-direction: row; /* Aligns emoji next to text instead of above it */
+                gap: 8px;
+            }
+
+            .goofy-gag-btn-right span {
+                font-size: 1.2rem;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="rickroll.html" class="goofy-gag-btn-right">
+        <span>🏃‍♂️💨💥</span>
+        I AM WARNING YOU, DONT CLICK HERE!!!
+    </a>
+
+    <div class="header-container">
+        <h1>🚨 I Told You Not To Click! 🚨</h1>
+        <p>Now gaze upon this goofy Pihu collage... layer by layer.</p>
+    </div>
+
+    <div class="collage-grid">
+        
+        <div class="polaroid photo-1">
+            <img src="paapdi_1.jpeg" alt="Goofy Pihu 1">
+            <div class="caption">Absolute Menace Energy 👹</div>
+        </div>
+
+        <div class="polaroid photo-2">
+            <img src="paapdi_2.jpeg" alt="Goofy Pihu 2">
+            <div class="caption">Caught in 4K 📸</div>
+        </div>
+
+        <div class="polaroid photo-3">
+            <img src="paapdi_3.jpeg" alt="Goofy Pihu 3">
+            <div class="caption">Before Coffee 😴</div>
+        </div>
+
+        <div class="polaroid photo-4">
+            <img src="paapdi_4.jpeg" alt="Goofy Pihu 4">
+            <div class="caption">Aesthetic? Debatable. 🤔</div>
+        </div>
+
+        <div class="polaroid photo-5">
+            <img src="paapdi_5.jpeg" alt="Goofy Pihu 5">
+            <div class="caption">When she wants something ✨</div>
+        </div>
+
+        <div class="polaroid photo-6">
+            <img src="paapdi_6.jpeg" alt="Goofy Pihu 6">
+            <div class="caption">21 and still a toddler 🍼</div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="btn-back">⬅️ Fine, take me back to safety</a>
+
+</body>
+</html>

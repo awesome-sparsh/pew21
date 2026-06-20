@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOU MOMENTARILY MESSED UP 🤡</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            min-height: 100vh;
+            min-height: 100dvh; /* Seamless viewport scale matching for mobile browsers */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            overflow: hidden; /* Prevents dynamic components from inducing side-scrolling bugs */
+            color: #fff;
+            position: relative;
+        }
+
+        /* Diagonal background warning ticker */
+        .marquee-bg {
+            position: absolute;
+            width: 150%;
+            background: #ffcc00;
+            color: #000;
+            padding: 10px 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: bold;
+            transform: rotate(-15deg);
+            top: 15%;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+        }
+
+        .marquee-bg.bottom {
+            top: auto;
+            bottom: 15%;
+            transform: rotate(15deg);
+            background: #ff3300;
+            color: #fff;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 2.5rem 2rem;
+            border: 6px double #ff0055;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.6);
+            max-width: 500px;
+            width: 100%;
+            animation: pulseBox 2s infinite alternate;
+        }
+
+        h1 {
+            color: #ff0055;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px #fff;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        /* GIF Container Frame */
+        .gif-frame {
+            border: 5px solid #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+            background-color: #111;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gif-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-escape {
+            display: inline-block;
+            background: linear-gradient(45deg, #00ffcc, #0033ff);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.4);
+            transition: transform 0.2s, filter 0.2s;
+            width: 100%; /* Spans across fluidly on touch displays */
+            touch-action: manipulation;
+        }
+
+        .btn-escape:hover {
+            transform: scale(1.05) rotate(-1deg);
+            filter: hue-rotate(90deg);
+        }
+
+        /* Dynamic Animations */
+        @keyframes pulseBox {
+            from { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 85, 0.5); }
+            to { transform: scale(1.02); box-shadow: 0 0 40px rgba(255, 0, 85, 0.8); }
+        }
+
+        /* --- Mobile Responsive Optimizations --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            .container {
+                padding: 1.75rem 1.25rem;
+                border-width: 4px;
+            }
+
+            h1 {
+                font-size: 2.1rem;
+                letter-spacing: 1px;
+                text-shadow: 2px 2px 0px #fff;
+            }
+
+            .marquee-bg {
+                font-size: 0.95rem;
+                padding: 6px 0;
+                top: 8%;
+            }
+
+            .marquee-bg.bottom {
+                bottom: 8%;
+            }
+
+            .gif-frame {
+                margin-bottom: 1.5rem;
+            }
+
+            .btn-escape {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .btn-escape:hover {
+                transform: none; /* Strips hover tilts to maintain tactile stability on tap screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-bg">🚨 CRITICAL ERROR: YOU DID NOT LISTEN 🚨 OOPS 🚨</div>
+    <div class="marquee-bg bottom">💀 NEVER GONNA GIVE YOU UP 💀 RICKED 💀</div>
+
+    <div class="container">
+        <h1>I TOLD YOU NOT TO CLICK!</h1>
+        
+        <div class="gif-frame">
+            <img src="https://media.giphy.com/media/Vuw9m5wXviFIQ/giphy.gif" alt="Never Gonna Give You Up">
+        </div>
+
+        <a href="index.html" class="btn-escape">🏃‍♂️ SAVE ME FROM THIS NIGHTMARE</a>
+    </div>
+
+</body>
+</html>

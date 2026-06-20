@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift Calculator 🎁</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #4a4a4a;
+            position: relative;
+            overflow-x: hidden;
+            padding: 1rem; /* Added padding to prevent edge clipping on phones */
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #ff477e;
+        }
+
+        p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* Buttons & Options */
+        .btn {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-weight: bold;
+            width: 100%; /* Spans full width for easier thumb tapping */
+        }
+
+        .btn:hover {
+            background: #ff5c8a;
+            transform: scale(1.02);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left; /* Better readability on lists */
+        }
+
+        .option-card:hover {
+            border-color: #ff477e;
+            background: #fff0f3;
+            transform: translateX(5px);
+        }
+
+        /* Results Screen */
+        .gift-tier {
+            font-weight: bold;
+            color: #ff477e;
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+        }
+
+        .gift-list {
+            text-align: left;
+            background: #fff0f3;
+            padding: 1.2rem;
+            border-radius: 12px;
+            list-style-position: inside;
+        }
+
+        .gift-list li {
+            margin: 0.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        /* --- Goofy Gag Button --- */
+        .goofy-gag-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ffcc00, #ff3300);
+            color: white;
+            border: 4px dashed #fff;
+            padding: 15px 20px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.2;
+            text-decoration: none;
+            
+            /* Continuous goofy wiggle animation */
+            animation: randomWiggle 3s infinite ease-in-out;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .goofy-gag-btn:hover {
+            transform: scale(1.2) rotate(-10deg);
+            background: linear-gradient(45deg, #00ffcc, #0033ff);
+            border-style: dotted;
+        }
+
+        .goofy-gag-btn span {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+
+        @keyframes randomWiggle {
+            0%, 90%, 100% { transform: rotate(0deg) scale(1); }
+            92% { transform: rotate(15deg) scale(1.1); }
+            94% { transform: rotate(-15deg) scale(1.1); }
+            96% { transform: rotate(10deg) scale(1.1); }
+            98% { transform: rotate(-10deg) scale(1.1); }
+        }
+
+        /* --- Mobile Responsive Optimizations --- */
+        @media (max-width: 480px) {
+            body {
+                align-items: flex-start; /* Prevents layout compression if keyboard pops up */
+                padding: 1rem 0.5rem 100px 0.5rem; /* Leaves room at bottom for fixed button */
+            }
+
+            .container {
+                padding: 1.5rem;
+                min-height: auto; /* Allow height to adjust naturally on tight displays */
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .option-card {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+
+            .option-card:hover {
+                transform: none; /* Disable hover translation effect on touch mobile screens */
+                border-color: #ff477e;
+            }
+
+            .goofy-gag-btn {
+                width: calc(100% - 32px); /* Makes button span across mobile bottom stretch safely */
+                left: 16px;
+                right: 16px;
+                bottom: 15px;
+                padding: 12px;
+                font-size: 0.85rem;
+                flex-direction: row;
+                gap: 8px;
+            }
+
+            .goofy-gag-btn span {
+                font-size: 1.2rem;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="sparshgift.html" target="_blank" class="goofy-gag-btn">
+    <span>🤡💥🚨</span>
+    DO NOT CLICK
+</a>
+
+<div class="container">
+    <!-- SCREEN 1: INTRO -->
+    <div id="screen-intro" class="screen active">
+        <h1>Pew's 21st! 🎂</h1>
+        <p>Welcome to my official Birthday Gift Calculator. Let's find out exactly how much you need to spoil me this year!</p>
+        <button class="btn" onclick="nextScreen('screen-closeness')">Let's Start! ✨</button>
+    </div>
+
+    <!-- SCREEN 2: CLOSENESS QUESTION -->
+    <div id="screen-closeness" class="screen">
+        <h2>How close are we? 🤔</h2>
+        <div class="options-list">
+            <div class="option-card" onclick="selectCloseness(5)">We are basically the same person (Besties)</div>
+            <div class="option-card" onclick="selectCloseness(4)">Send memes daily</div>
+            <div class="option-card" onclick="selectCloseness(3)">Solid friend, see each other at parties</div>
+            <div class="option-card" onclick="selectCloseness(2)">We follow each other on Instagram</div>
+            <div class="option-card" onclick="selectCloseness(1)">You forgot my Birthday last year</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: ANNOYANCE QUESTION -->
+    <div id="screen-annoyance" class="screen">
+        <h2>How much have you annoyed me lately? 😤</h2>
+        <div class="options-list">
+            <div class="option-card" onclick="calculateResult(1)">I have been an absolute angel 😇</div>
+            <div class="option-card" onclick="calculateResult(2)">Maybe a tiny bit, but I'm funny 🥺</div>
+            <div class="option-card" onclick="calculateResult(3)">I left you on read for 3 days straight 💀</div>
+            <div class="option-card" onclick="calculateResult(4)">I deserve to be blocked honestly 🤡</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: FINAL RESULTS -->
+    <div id="screen-result" class="screen">
+        <h1>Your Verdict! 🎉</h1>
+        <p id="verdict-text">Based on scientific data, your gift tier is:</p>
+        <div id="gift-tier-name" class="gift-tier"></div>
+        
+        <ul id="gift-suggestions" class="gift-list">
+            <!-- Dynamic gifts go here -->
+        </ul>
+        
+        <button class="btn" onclick="restartApp()">Try Again 🔄</button>
+    </div>
+</div>
+
+<script>
+    let closenessScore = 0;
+
+    function nextScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function selectCloseness(score) {
+        closenessScore = score;
+        nextScreen('screen-annoyance');
+    }
+
+    function calculateResult(annoyanceScore) {
+        const finalScore = closenessScore - annoyanceScore;
+        
+        let tierName = "";
+        let gifts = [];
+
+        if (finalScore >= 3) {
+            tierName = "👑 The Premium Royalty Tier";
+            gifts = ["That specific perfume/shoes I put on my wishlist", "A luxury dinner date (your treat)", "Concert/Event tickets we talked about"];
+        } else if (finalScore >= 1) {
+            tierName = "💖 The Solid Bestie Tier";
+            gifts = ["Cute oversized hoodie or sweatshirt", "Skincare/Makeup gift set", "A nice book + iced coffee combo"];
+        } else if (finalScore >= -1) {
+            tierName = "☕ The Minimal Effort Tier";
+            gifts = ["A scented candle (standard, but safe)", "A Starbucks gift card ($25 minimum!)", "A box of premium chocolates"];
+        } else {
+            tierName = "📜 The Apology Tier";
+            gifts = ["A handwritten, 3-page apology letter", "Whatever I choose, you pay for it", "You just owe me food at this point"];
+        }
+
+        document.getElementById('gift-tier-name').innerText = tierName;
+        
+        const listContainer = document.getElementById('gift-suggestions');
+        listContainer.innerHTML = ""; 
+        
+        gifts.forEach(gift => {
+            const li = document.createElement('li');
+            li.innerText = gift;
+            listContainer.appendChild(li);
+        });
+
+        nextScreen('screen-result');
+    }
+
+    function restartApp() {
+        closenessScore = 0;
+        nextScreen('screen-intro');
+    }
+</script>
+</body>
+</html>
